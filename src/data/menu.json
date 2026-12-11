@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": "cappuccino", "name": "Cappuccino", "category": "Coffee", "description": "Double espresso under dense, velvety milk foam.", "price": null, "draft": true },
+    { "id": "espresso", "name": "Espresso", "category": "Coffee", "description": "A short, syrupy shot with hazelnut crema.", "price": null, "draft": true },
+    { "id": "caramel-macchiato", "name": "Caramel Macchiato", "category": "Coffee", "description": "Steamed milk marked with espresso and slow-cooked caramel.", "price": null, "draft": true },
+    { "id": "cold-coffee", "name": "Cold Coffee", "category": "Coffee", "description": "Chilled espresso and milk, shaken hard over ice.", "price": null, "draft": true },
+    { "id": "mocha", "name": "Mocha", "category": "Coffee", "description": "Espresso melted into dark chocolate and steamed milk.", "price": null, "draft": true },
+    { "id": "butter-croissant", "name": "Butter Croissant", "category": "Bakery", "description": "Laminated by hand and baked each morning until crisp.", "price": null, "draft": true },
+    { "id": "baked-cheesecake", "name": "Baked Cheesecake", "category": "Bakery", "description": "Slow-baked cream cheese on a brown-butter biscuit base.", "price": null, "draft": true }
+  ]
+}

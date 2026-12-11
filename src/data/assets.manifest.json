@@ -1,0 +1,219 @@
+{
+  "version": "2026-12-11T11:41:15.670Z",
+  "sequences": {
+    "s7-cafe": {
+      "clip": "s7-walkthrough.mp4",
+      "placeholder": true,
+      "source": "stills/s7-walkthrough.jpg",
+      "desktop": {
+        "w": 1600,
+        "h": 900,
+        "count": 90,
+        "bytes": 4347104,
+        "quality": 28,
+        "soften": 2
+      },
+      "mobile": {
+        "w": 800,
+        "h": 1000,
+        "count": 90,
+        "bytes": 2346466,
+        "quality": 28,
+        "soften": 2
+      },
+      "count": 90,
+      "v": "bcbf3650"
+    },
+    "s3-roast": {
+      "clip": "s3-roast.mp4",
+      "placeholder": true,
+      "source": "stills/s3-roast-standin.mp4",
+      "desktop": {
+        "w": 1600,
+        "h": 900,
+        "count": 120,
+        "bytes": 3113790,
+        "quality": 62,
+        "soften": 0
+      },
+      "mobile": {
+        "w": 800,
+        "h": 1000,
+        "count": 120,
+        "bytes": 2170538,
+        "quality": 34,
+        "soften": 0
+      },
+      "count": 120,
+      "v": "0672074b"
+    },
+    "s4-espresso": {
+      "clip": "s4-espresso.mp4",
+      "placeholder": true,
+      "source": "stills/s4-espresso-standin.mp4",
+      "desktop": {
+        "w": 1600,
+        "h": 900,
+        "count": 150,
+        "bytes": 1218652,
+        "quality": 62,
+        "soften": 0
+      },
+      "mobile": {
+        "w": 800,
+        "h": 1000,
+        "count": 150,
+        "bytes": 1035328,
+        "quality": 58,
+        "soften": 0
+      },
+      "count": 150,
+      "v": "ca4701e9"
+    },
+    "s5-latte": {
+      "clip": "s5-latte-art.mp4",
+      "placeholder": true,
+      "source": "stills/s5-latte-art-standin.mp4",
+      "desktop": {
+        "w": 1600,
+        "h": 900,
+        "count": 120,
+        "bytes": 1313586,
+        "quality": 62,
+        "soften": 0,
+        "cup": {
+          "x": 0.5,
+          "y": 0.5,
+          "r": 0.2,
+          "handle": 0
+        }
+      },
+      "mobile": {
+        "w": 800,
+        "h": 1000,
+        "count": 120,
+        "bytes": 1193190,
+        "quality": 58,
+        "soften": 0,
+        "cup": {
+          "x": 0.5,
+          "y": 0.5,
+          "r": 0.2,
+          "handle": 0
+        }
+      },
+      "count": 120,
+      "v": "5d1d0f1c"
+    }
+  },
+  "loops": {
+    "s8-barista": {
+      "placeholder": true,
+      "poster": "video/s8-barista-poster.webp",
+      "large": "video/s8-barista-720.mp4",
+      "largeBytes": 188737,
+      "small": "video/s8-barista-480.mp4",
+      "smallBytes": 101608,
+      "v": "7755a49f"
+    },
+    "s8-serve": {
+      "placeholder": true,
+      "poster": "video/s8-serve-poster.webp",
+      "large": "video/s8-serve-720.mp4",
+      "largeBytes": 71351,
+      "small": "video/s8-serve-480.mp4",
+      "smallBytes": 42454,
+      "v": "92551c95"
+    },
+    "s8-friends": {
+      "placeholder": true,
+      "poster": "video/s8-friends-poster.webp",
+      "large": "video/s8-friends-720.mp4",
+      "largeBytes": 148651,
+      "small": "video/s8-friends-480.mp4",
+      "smallBytes": 88017,
+      "v": "afed2603"
+    },
+    "s8-dessert": {
+      "placeholder": true,
+      "poster": "video/s8-dessert-poster.webp",
+      "large": "video/s8-dessert-720.mp4",
+      "largeBytes": 65751,
+      "small": "video/s8-dessert-480.mp4",
+      "smallBytes": 37837,
+      "v": "f8ffb261"
+    },
+    "s8-room": {
+      "placeholder": true,
+      "poster": "video/s8-room-poster.webp",
+      "large": "video/s8-room-720.mp4",
+      "largeBytes": 612148,
+      "small": "video/s8-room-480.mp4",
+      "smallBytes": 273411,
+      "v": "af264ca5"
+    }
+  },
+  "products": {},
+  "models": {},
+  "tex": {},
+  "sfx": {
+    "ambience": {
+      "file": "sfx/ambience.mp3",
+      "placeholder": true,
+      "v": "51d3fa86"
+    },
+    "beans-fall": {
+      "file": "sfx/beans-fall.mp3",
+      "placeholder": true,
+      "v": "72b47326"
+    },
+    "roast": {
+      "file": "sfx/roast.mp3",
+      "placeholder": true,
+      "v": "3f4d4c70"
+    },
+    "extraction": {
+      "file": "sfx/extraction.mp3",
+      "placeholder": true,
+      "v": "c50fc462"
+    },
+    "milk-pour": {
+      "file": "sfx/milk-pour.mp3",
+      "placeholder": true,
+      "v": "63d9e7b9"
+    },
+    "cup-on-wood": {
+      "file": "sfx/cup-on-wood.mp3",
+      "placeholder": true,
+      "v": "b971c249"
+    }
+  },
+  "hdri": {
+    "desktop": "hdri/studio.hdr?v=e3750286",
+    "mobile": "hdri/studio-m.hdr?v=e3750286"
+  },
+  "logo": null,
+  "map": null,
+  "posters": {
+    "s1": {
+      "desktop": "posters/s1.webp",
+      "mobile": "posters/s1-m.webp",
+      "v": "4b9c971e"
+    },
+    "s2": {
+      "desktop": "posters/s2.webp",
+      "mobile": "posters/s2-m.webp",
+      "v": "9608a921"
+    },
+    "s6": {
+      "desktop": "posters/s6.webp",
+      "mobile": "posters/s6-m.webp",
+      "v": "ef5433db"
+    },
+    "s9": {
+      "desktop": "posters/s9.webp",
+      "mobile": "posters/s9-m.webp",
+      "v": "28429dd9"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "[BRAND NAME]",
+  "concept": "From the first bean to your perfect moment.",
+  "description": "Specialty coffee, roasted with patience and served with care. Explore the menu or reserve a table.",
+  "url": "https://your-domain.example/",
+  "address": "[ADDRESS]",
+  "hours": "[HOURS]",
+  "openingHoursSpecification": [],
+  "phone": "[PHONE]",
+  "whatsapp": "[NUMBER WITH COUNTRY CODE]",
+  "email": "[EMAIL]",
+  "mapUrl": "[GOOGLE MAPS URL]",
+  "instagram": "[URL]",
+  "currency": "[CURRENCY]",
+  "locale": "en"
+}

@@ -1,0 +1,63 @@
+# Static site plus one PHP endpoint. Works on Apache and LiteSpeed.
+# Every block is wrapped in <IfModule>, so a missing module can never cause a 500 error.
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+# ---- MIME types -------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType model/gltf-binary .glb
+  AddType application/wasm .wasm
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType image/vnd.radiance .hdr
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddType video/mp4 .mp4
+  AddType audio/mpeg .mp3
+  AddCharset utf-8 .html .css .js .json .xml .svg .txt .webmanifest
+</IfModule>
+
+# ---- Caching ----------------------------------------------------------------
+# One year, immutable, for hashed build assets and for the film: /seq/ and /models/
+# (plus the other generated media folders, whose URLs carry a ?v= stamp).
+# index.html is always revalidated, so a new build is picked up at once.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "/(assets|seq|models|video|hdri|posters|sfx|tex|img)/" LONG_CACHE=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=LONG_CACHE
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(php|csv|log)$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ---- Text compression -------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json application/manifest+json application/xml image/svg+xml image/vnd.radiance application/wasm
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json application/manifest+json application/xml image/svg+xml image/vnd.radiance application/wasm
+</IfModule>
+
+# ---- Deny direct access to config and log files -----------------------------
+<FilesMatch "(^\.(?!well-known)|\.(ini|log|csv|sql|bak|env|sh|inc|lock)$|^config.*\.php$|^composer\.json$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    <IfModule mod_access_compat.c>
+      Order allow,deny
+      Deny from all
+    </IfModule>
+  </IfModule>
+</FilesMatch>

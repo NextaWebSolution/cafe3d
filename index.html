@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0908">
+    <!--@head-->
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <script>
+      /* Decide film or still presentation before first paint, so section heights never jump. */
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search), saved = null;
+        try { saved = sessionStorage.getItem('film-mode'); } catch (e) {}
+        var gl = q.get('gl');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var film = !reduce && gl !== 'off' && !!window.WebGL2RenderingContext && (gl === 'force' || saved !== 'static');
+        d.className = 'js ' + (film ? 'is-film' : 'is-static') + (q.get('labels') === '0' ? ' no-labels' : '') + (q.has('shot') ? ' is-shot' : '');
+        d.dataset.reason = reduce ? 'reduced-motion' : film ? '' : 'fallback';
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css">
+  </head>
+  <body id="top">
+    <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14.5 6.5L20 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0c0 5 6.5 11 6.5 11z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="skip" href="#menu">Skip the film</a>
+      <a class="wordmark" href="#top" aria-label="{{name}}, back to the top">{{brand}}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Sound" data-sound hidden>
+        <svg class="sound__on" width="24" height="24" aria-hidden="true"><use href="#i-sound-on"/></svg>
+        <svg class="sound__off" width="24" height="24" aria-hidden="true"><use href="#i-sound-off"/></svg>
+      </button>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </header>
+
+    <canvas id="film" aria-hidden="true"></canvas>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fx-grain" aria-hidden="true"></div>
+    <div class="fx-vignette" aria-hidden="true"></div>
+
+    <main>
+      <div id="filmstrip">
+        <section class="scene scene--gl" id="s1" data-scene="s1" data-title="The dark opening" aria-labelledby="s1-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>{{concept}}</p>
+              <h1 class="headline" id="s1-h" data-reveal>It starts with a bean.</h1>
+            </div>
+            <p class="cue label" data-reveal><span class="cue__line" aria-hidden="true"></span>Scroll to experience</p>
+          </div></div>
+        </section>
+
+        <section class="scene scene--gl" id="s2" data-scene="s2" data-title="The bean journey" aria-labelledby="s2-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>02 Origin</p>
+              <h2 class="headline" id="s2-h" data-reveal>Crafted from the finest origins.</h2>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--film" id="s3" data-scene="s3" data-title="The roast" aria-labelledby="s3-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>03 The roast</p>
+              <h2 class="headline" id="s3-h" data-reveal>Perfection takes time.</h2>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--film" id="s4" data-scene="s4" data-title="The perfect espresso" aria-labelledby="s4-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>04 Extraction</p>
+              <h2 class="headline" id="s4-h" data-reveal>Every drop has a purpose.</h2>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--film" id="s5" data-scene="s5" data-title="Latte art" aria-labelledby="s5-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>05 Latte art</p>
+              <h2 class="headline" id="s5-h" data-reveal>Made with passion. Served with art.</h2>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--gl scene--s6" id="s6" data-scene="s6" data-title="The signature collection" aria-labelledby="s6-h" style="--count: {{itemCount}}">
+          <div class="scene__pin"><div class="scene__frame s6">
+            <div class="s6__visual" aria-hidden="true"></div>
+            <div class="s6__info">
+              <h2 class="label" id="s6-h" data-reveal>06 The signature collection</h2>
+              <div class="s6__stack"><!--@products-->
+              </div>
+              <p class="s6__cta" data-show><a class="btn" href="#menu">Explore Menu <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--film" id="s7" data-scene="s7" data-title="The cafe reveal" aria-labelledby="s7-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="label" data-reveal>07 The cafe</p>
+              <h2 class="headline" id="s7-h" data-reveal>Your place. Your moment.</h2>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="scene scene--flow" id="s8" data-scene="s8" data-title="The human experience" aria-labelledby="s8-h">
+          <div class="s8">
+            <header class="s8__head">
+              <p class="label">08 Together</p>
+              <h2 class="headline headline--m" id="s8-h">More than coffee. A place to connect.</h2>
+            </header>
+            <div class="s8__grid">
+              <figure class="tile tile--a" data-loop="s8-barista" data-speed="0.6">
+                <video muted loop playsinline preload="none" aria-label="A barista at work behind the espresso machine"></video>
+                <figcaption class="label">The barista</figcaption>
+              </figure>
+              <figure class="tile tile--b" data-loop="s8-serve" data-speed="-0.4">
+                <video muted loop playsinline preload="none" aria-label="A cup being served on a wooden table"></video>
+                <figcaption class="label">Served</figcaption>
+              </figure>
+              <figure class="tile tile--c" data-loop="s8-friends" data-speed="0.9">
+                <video muted loop playsinline preload="none" aria-label="Friends talking at a window seat"></video>
+                <figcaption class="label">Company</figcaption>
+              </figure>
+              <figure class="tile tile--d" data-loop="s8-dessert" data-speed="-0.7">
+                <video muted loop playsinline preload="none" aria-label="A close view of baked cheesecake"></video>
+                <figcaption class="label">Something sweet</figcaption>
+              </figure>
+              <figure class="tile tile--e" data-loop="s8-room" data-speed="0.3">
+                <video muted loop playsinline preload="none" aria-label="The cafe room"></video>
+                <figcaption class="label">The room</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene scene--gl" id="s9" data-scene="s9" data-title="Final brand reveal" aria-labelledby="s9-h">
+          <div class="scene__pin"><div class="scene__frame">
+            <div class="scene__scrim" aria-hidden="true"></div>
+            <div class="scene__copy">
+              <span class="scene__plate" aria-hidden="true"></span>
+              <p class="wordmark wordmark--l" data-reveal>{{brand}}</p>
+              <h2 class="headline" id="s9-h" data-reveal>Make every moment special.</h2>
+              <p class="lede" data-reveal>Discover your new favourite coffee experience.</p>
+              <p class="actions" data-show>
+                <a class="btn btn--solid" href="#menu">Explore our menu</a>
+                <a class="btn" href="#reserve">Reserve your table</a>
+              </p>
+            </div>
+          </div></div>
+        </section>
+      </div>
+
+      <section class="after" id="menu" tabindex="-1" aria-labelledby="menu-h">
+        <div class="wrap">
+          <header class="after__head">
+            <p class="label">The menu</p>
+            <h2 class="title" id="menu-h">Coffee and bakes</h2>
+          </header>
+          <div class="menu"><!--@menu-->
+          </div>
+          <p class="ph-note" data-ph-note="Menu descriptions are DRAFT copy and prices are not set. Edit src/data/menu.json."></p>
+        </div>
+      </section>
+
+      <section class="after" id="reserve" tabindex="-1" aria-labelledby="reserve-h">
+        <div class="wrap reserve">
+          <header class="after__head">
+            <p class="label">Reservations</p>
+            <h2 class="title" id="reserve-h">Reserve your table</h2>
+            <p class="lede">Send a request and we will confirm by phone.</p>
+          </header>
+          <form class="form" id="reserve-form" action="./api/reserve.php" method="post" novalidate>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+              <p class="field__error" id="e-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+              <p class="field__error" id="e-phone" hidden></p>
+            </div>
+            <div class="field field--s">
+              <label for="f-date">Date</label>
+              <input id="f-date" name="date" type="date" required>
+              <p class="field__error" id="e-date" hidden></p>
+            </div>
+            <div class="field field--s">
+              <label for="f-time">Time</label>
+              <input id="f-time" name="time" type="time" step="900" required>
+              <p class="field__error" id="e-time" hidden></p>
+            </div>
+            <div class="field field--s">
+              <label for="f-guests">Guests</label>
+              <input id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="12" value="2" required>
+              <p class="field__error" id="e-guests" hidden></p>
+            </div>
+            <div class="field field--l">
+              <label for="f-note">Note <span class="field__opt">optional</span></label>
+              <textarea id="f-note" name="note" rows="3" maxlength="500"></textarea>
+              <p class="field__error" id="e-note" hidden></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form__actions">
+              <button class="btn btn--solid" type="submit">Request a table</button>
+              <a class="btn" id="wa-link" href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener" data-number="{{whatsapp}}">Reserve on WhatsApp</a>
+            </div>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="after" id="visit" tabindex="-1" aria-labelledby="visit-h">
+        <div class="wrap visit">
+          <header class="after__head">
+            <p class="label">Visit</p>
+            <h2 class="title" id="visit-h">Find us</h2>
+          </header>
+          <div class="visit__grid">
+            <dl class="visit__facts">
+              <div><dt><svg width="24" height="24" aria-hidden="true"><use href="#i-pin"/></svg>Address</dt><dd>{{address}}</dd></div>
+              <div><dt><svg width="24" height="24" aria-hidden="true"><use href="#i-clock"/></svg>Hours</dt><dd>{{hours}}</dd></div>
+              <div><dt>Phone</dt><dd>{{phone}}</dd></div>
+              <div><dt>Email</dt><dd>{{email}}</dd></div>
+            </dl>
+            <!--@map-->
+          </div>
+        </div>
+        <footer class="site-footer">
+          <div class="wrap site-footer__row">
+            <p class="wordmark">{{brand}}</p>
+            <p class="site-footer__line">{{concept}}</p>
+            <p class="site-footer__links">{{instagram}}</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
